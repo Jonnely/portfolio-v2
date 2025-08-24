@@ -29,7 +29,7 @@ export default function Hero() {
 
   const [floatingDogs] = useState(() =>
     Array.from({ length: 5 }).map(() => ({
-      src: "/src/assets/doge.png",
+      src: "/images/doge.png",
       size: "w-48",
       path: generatePath(),
     }))
