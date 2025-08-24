@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
+import { HeroParallax, FadeIn, StaggerList, MagneticButton } from "./animations/animation";
 
 export default function Hero() {
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -42,53 +43,38 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-black via-[#0b0b0b] to-[#1a1a1a] px-4 overflow-hidden">
-      {/* 🐶 Floating doges */}
-      {floatingDogs.map((dog, index) => {
-        const isFlipped = flipped.includes(index);
-        return (
-          <motion.img
-            key={index}
-            src={dog.src}
-            alt={`doge-${index}`}
-            className={`absolute ${dog.size} opacity-30 z-0 select-none cursor-pointer`}
-            style={{
-              top: dog.path.top[0],
-              left: dog.path.left[0],
-              transform: isFlipped ? "scaleX(-1)" : "scaleX(1)",
-            }}
-            animate={{ top: dog.path.top, left: dog.path.left }}
-            transition={{
-              duration: 20 + index * 3,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "easeInOut",
-            }}
-            onMouseEnter={() => handleFlip(index)}
-          />
-        );
-      })}
-
-      {/* 💬 Hero text */}
-      <div className="relative z-10 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="text-5xl font-extrabold mb-4 text-white drop-shadow-[0_3px_8px_rgba(255,255,255,0.05)]"
-        >
-          Hello, I'm <span className="text-gray-300">Jonnel</span> 👋
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="text-lg text-gray-400 max-w-xl mx-auto drop-shadow-[0_1px_3px_rgba(255,255,255,0.1)]"
-        >
-          A Java Spring Engineer exploring frontend development through animated, expressive portfolios.
-        </motion.p>
-      </div>
-    </section>
+    <>
+      <HeroParallax title="Hi, I'm Jonnel" subtitle="Im just here copy pasting the code from ChatGPT" />
+        {/* 🐶 Floating doges */}
+        {floatingDogs.map((dog, index) => {
+          const isFlipped = flipped.includes(index);
+          return (
+            <motion.img
+              key={index}
+              src={dog.src}
+              alt={`doge-${index}`}
+              className={`absolute ${dog.size} opacity-30 z-0 select-none cursor-pointer`}
+              style={{
+                top: dog.path.top[0],
+                left: dog.path.left[0],
+                transform: isFlipped ? "scaleX(-1)" : "scaleX(1)",
+              }}
+              animate={{ top: dog.path.top, left: dog.path.left }}
+              transition={{
+                duration: 20 + index * 3,
+                repeat: Infinity,
+                repeatType: "loop",
+                ease: "easeInOut",
+              }}
+              onMouseEnter={() => handleFlip(index)}
+            />
+          );
+        })}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <FadeIn><h2 className="text-3xl font-bold">Projects</h2></FadeIn>
+        <StaggerList items={["App A","App B","App C"].map(t => <div className="p-4 rounded-xl bg-white/5">{t}</div>)} />
+        <div className="mt-10"><MagneticButton>Contact Me</MagneticButton></div>
+      </section>
+    </>
   );
 }
